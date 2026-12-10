@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+		http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/util https://www.springframework.org/schema/util/spring-util.xsd">
+
+      <bean id="swiggy" class="com.kiya.Swiggy">
+          <property name="restaurant" value="Zaitoon"/>
+          <property name="food" value="Briyani"/>
+          <property name="deliveryPartner">
+              <bean class="com.kiya.DeliveryPartner" primary="true" >
+                  <constructor-arg index="0" value="Braha"/>
+                  <constructor-arg index="1" value="Chennai"/>
+              </bean>
+          </property>
+          <property name="supportTeam">
+              <bean class="com.kiya.SupportTeam" lazy-init="true">
+                  <constructor-arg index="0" value="Ilakkiyaa"/>
+                  <constructor-arg index="1" value="Morning"/>
+              </bean>
+          </property>
+      </bean>
+<!--    <bean id="delivery" class="com.kiya.DeliveryPartner">-->
+<!--        <property name="dName" value="Braha"/>-->
+<!--        <property name="dLocation" value="Briyani"/>-->
+<!--    </bean>-->
+
+</beans>

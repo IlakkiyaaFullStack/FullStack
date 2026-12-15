@@ -1,0 +1,11 @@
+.container{
+    margin-top: 10px;
+    background: aliceblue;
+    height: 100px;
+    align-items: center;
+    justify-items: center;
+    align-content: space-around;
+}
+p{
+    margin-top:18px;
+}
